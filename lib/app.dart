@@ -32,7 +32,7 @@ class MediBookApp extends StatelessWidget {
       child: MaterialApp(
         title: 'MediBook',
         debugShowCheckedModeBanner: false,
-        theme: buildTheme(),
+        //theme: buildTheme(),
         home: const LoginScreen(),
       ),
     );
