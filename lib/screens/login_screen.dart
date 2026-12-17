@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'doctors_screen.dart';
 import '../contract/keys.dart';
 import '../contract/service_scope.dart';
 import '../contract/services.dart';
@@ -47,7 +47,7 @@ class _LoginScreen() extends State<LoginScreen> {
         await auth.signIn(email, password);
       }
       if (!mounted) return;
-      setState(() => _message = 'Signed in as ${auth.currentEmail}');
+      Navigator.push(context, MaterialPageRoute(builder: (context)=> const DoctorsScreen()));
     } on AuthFailure catch (e) {
       if (!mounted) return;
       setState(() => _error = e.message);
@@ -82,7 +82,7 @@ class _LoginScreen() extends State<LoginScreen> {
 
       body: Align(
         alignment: Alignment.topCenter,
-        child: SingleChildScrollView(
+        child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
           child: Form(
             key: _formKey,
