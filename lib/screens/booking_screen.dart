@@ -129,7 +129,6 @@ class  _BookingScreen extends State<BookingScreen>{
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.purple,
         foregroundColor: Colors.white,
         toolbarHeight: 60,
         title: const Text('Booking'),
@@ -140,7 +139,8 @@ class  _BookingScreen extends State<BookingScreen>{
           child: Column(
             children: [
               Card(
-                color: Color.fromARGB(103, 248, 245, 245),
+                key: K.bookingDoctorCard,
+                color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.08),
                 child: ListTile(
                   title: Text(widget.doctorName , style: TextStyle(fontWeight: FontWeight.bold )),
                   subtitle: Text(widget.city),

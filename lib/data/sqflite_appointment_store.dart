@@ -14,7 +14,7 @@ class SqfliteAppointmentStore implements AppointmentStore {
   Future<Database>? _db;
 
 
-  static const _newestFirst = false;
+  static const _newestFirst = true;
 
 
   Future<Database> get _database => _db ??= _open();

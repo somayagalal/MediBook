@@ -5,6 +5,7 @@ import '../contract/service_scope.dart';
 import '../models/doctor.dart';
 import 'login_screen.dart';
 import 'booking_screen.dart';
+import 'appointments_screen.dart';
 
 class DoctorsScreen extends StatefulWidget {
   const DoctorsScreen({super.key});
@@ -34,7 +35,6 @@ class _DoctorsScreen extends State<DoctorsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.purple,
         foregroundColor: Colors.white,
         toolbarHeight: 60,
         title: const Text('Doctors'),
@@ -42,7 +42,12 @@ class _DoctorsScreen extends State<DoctorsScreen> {
           IconButton(
             key: K.openAppointments,
             icon: const Icon(Icons.calendar_month),
-            onPressed: () {},
+            onPressed: () {
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => const AppointmentsScreen()),
+              );
+            },
           ),
           IconButton(
             key: K.logout,
@@ -98,6 +103,7 @@ class _DoctorsScreen extends State<DoctorsScreen> {
 
                 final doctors = snapshot.data!;
                 return ListView.builder(
+                  padding: const EdgeInsets.all(16),
                   itemCount: doctors.length,
                   itemBuilder: (context, index) {
                     final doctor = doctors[index];
@@ -105,6 +111,7 @@ class _DoctorsScreen extends State<DoctorsScreen> {
                       key: K.doctorCard(doctor.id),
                       color: Colors.white,
                       child: ListTile(
+                        leading: const CircleAvatar(child: Icon(Icons.person)),
                         title: Text(doctor.name , style: TextStyle(fontWeight: FontWeight.bold )),
                         subtitle: Text('${doctor.city}\n${doctor.phone}'),
                         onTap: () {

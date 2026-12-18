@@ -60,28 +60,22 @@ class _LoginScreen() extends State<LoginScreen> {
       appBar: AppBar(
         toolbarHeight: 200,
         centerTitle: true,
-        backgroundColor: Colors.purple,
         title: const Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
+
                 Text('MediBook',
                     style: TextStyle(color: Colors.white, fontSize: 40)),
                 SizedBox(width: 8),
                 Icon(Icons.local_hospital, color: Colors.white,size: 40,),
-              ],
-            ),
-            SizedBox(height: 4),
-            Text('Student ID: 22P0139',
-                style: TextStyle(color: Colors.white, fontSize: 20)),
+                SizedBox(height: 4),
+                Text('Student ID: 22P0139',
+                    style: TextStyle(color: Colors.white, fontSize: 20)),
           ],
         ),
       ),
 
-      body: Align(
-        alignment: Alignment.topCenter,
+      body: SingleChildScrollView(
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
           child: Form(
@@ -125,7 +119,7 @@ class _LoginScreen() extends State<LoginScreen> {
                   },
                 ),
                 const SizedBox(height: 30),
-                Row(
+                Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     ElevatedButton(
@@ -133,7 +127,7 @@ class _LoginScreen() extends State<LoginScreen> {
                       onPressed: () => _submit(isNewAccount: false),
                       child: const Text('Sign in'),
                     ),
-                    const SizedBox(width: 10),
+                    const SizedBox(height: 8),
                     ElevatedButton(
                       key: K.register,
                       onPressed: () => _submit(isNewAccount: true),
