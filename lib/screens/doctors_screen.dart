@@ -4,6 +4,7 @@ import '../contract/keys.dart';
 import '../contract/service_scope.dart';
 import '../models/doctor.dart';
 import 'login_screen.dart';
+import 'booking_screen.dart';
 
 class DoctorsScreen extends StatefulWidget {
   const DoctorsScreen({super.key});
@@ -107,7 +108,16 @@ class _DoctorsScreen extends State<DoctorsScreen> {
                         title: Text(doctor.name , style: TextStyle(fontWeight: FontWeight.bold )),
                         subtitle: Text('${doctor.city}\n${doctor.phone}'),
                         onTap: () {
-
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context)=> BookingScreen(
+                                    doctorId: doctor.id,
+                                    doctorName: doctor.name,
+                                    city: doctor.city,
+                                  ),
+                              ),
+                          );
                         },
                       ),
                     );
