@@ -92,7 +92,7 @@ class  _BookingScreen extends State<BookingScreen>{
     if (!_formKey.currentState!.validate()) {
       return;
     }
-    final services = ServiceScope.of(context);
+    final services =ServiceScope.of(context);
 
 
     final appointment = Appointment(
